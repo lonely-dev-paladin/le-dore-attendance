@@ -259,6 +259,12 @@ def api_check_in():
     return jsonify(ok=True, name=m["name"]), 201
 
 
+# ---------- ping (public) ----------
+@app.get("/health")
+def health():
+    return "ok", 200
+
+
 # ---------- end-of-day settlement ----------
 def settle_day(d):
     # Atomic claim: only one run can flip is_settled False -> True for a date.
