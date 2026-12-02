@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="min-h-screen grid place-items-center p-6">
+  <div class="w-full max-w-md">
+    <h1 class="font-display text-5xl font-bold">Le Dore</h1>
+    <p class="mt-2 text-ink/70">Attendance and diamonds, settled every night.</p>
+    <div class="mt-10 grid gap-4">
+      <a href="/admin/login" class="block rounded-xl bg-ink text-white p-6 hover:bg-ink/90 transition">
+        <span class="font-display text-2xl">Admin</span>
+        <span class="block text-white/70 text-sm mt-1">Manage members, diamonds, and daily rules</span>
+      </a>
+      <a href="/attendance" class="block rounded-xl border-2 border-gold bg-white p-6 hover:bg-gold/10 transition">
+        <span class="font-display text-2xl">Member</span>
+        <span class="block text-ink/70 text-sm mt-1">Check in for today</span>
+      </a>
+    </div>
+  </div>
+</main>
+{% endblock %}

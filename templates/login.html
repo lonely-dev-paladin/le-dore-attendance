@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin login · Le Dore{% endblock %}
+{% block body %}
+<main class="min-h-screen grid place-items-center p-6">
+  <form method="post" class="w-full max-w-sm bg-white rounded-xl p-6 shadow-sm space-y-4">
+    <h1 class="font-display text-3xl font-bold">Admin login</h1>
+    {% if error %}<p class="rounded-lg bg-ruby/10 text-ruby text-sm px-3 py-2" role="alert">{{ error }}</p>{% endif %}
+    <label class="block text-sm font-medium">Username
+      <input name="username" required autofocus class="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"></label>
+    <label class="block text-sm font-medium">Password
+      <input name="password" type="password" required class="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"></label>
+    <button class="w-full rounded-lg bg-ink text-white py-2.5 font-semibold hover:bg-ink/90">Log in</button>
+    <a href="/" class="block text-center text-sm text-ink/60 hover:underline">Back</a>
+  </form>
+</main>
+{% endblock %}

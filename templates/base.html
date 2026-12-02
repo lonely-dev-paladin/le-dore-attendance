@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Le Dore Attendance{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#12332F', gold:'#B88A2B', mist:'#EEF1EF', ruby:'#B3261E' },
+  fontFamily: { display:['Fraunces','serif'], sans:['Figtree','sans-serif'] } } } }
+</script>
+<style>
+ @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+ :focus-visible{outline:2px solid #B88A2B;outline-offset:2px}
+</style>
+</head>
+<body class="bg-mist text-ink font-sans min-h-screen">
+{% block body %}{% endblock %}
+<div id="toasts" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-[60] space-y-2" aria-live="polite"></div>
+<script>
+function toast(msg, ok=false){
+  const t=document.createElement('div');
+  t.className='rounded-lg px-4 py-3 text-sm font-medium shadow-lg text-white '+(ok?'bg-ink':'bg-ruby');
+  t.textContent=msg; document.getElementById('toasts').appendChild(t);
+  setTimeout(()=>t.remove(),4000);
+}
+async function api(url, method='GET', body){
+  try{
+    const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+    const data=await r.json().catch(()=>({}));
+    if(r.status===401){location.href='/admin/login';return null;}
+    if(!r.ok){toast(data.error||'Something went wrong.');return null;}
+    return data;
+  }catch(e){toast('Network error. Check your connection and try again.');return null;}
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+</script>
+{% block scripts %}{% endblock %}
+</body></html>
