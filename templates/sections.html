@@ -13,13 +13,30 @@ block body %}
     <h2 class="font-display text-2xl font-semibold">Choose a section</h2>
     <div class="mt-3 grid sm:grid-cols-2 gap-3">
       {% for s in sections %}
-      <a
-        href="/admin/section/{{ s.id }}"
-        class="block bg-white rounded-xl shadow-sm p-5 hover:ring-2 hover:ring-gold transition min-w-0"
-      >
-        <span class="font-display text-xl break-words">{{ s.name }}</span>
-        <span class="block text-sm text-ink/60 mt-1">Open section</span>
-      </a>
+      <div class="relative bg-white rounded-xl shadow-sm min-w-0">
+        <a
+          href="/admin/section/{{ s.id }}"
+          class="block p-5 pr-14 rounded-xl hover:bg-gold/10 transition"
+        >
+          <span class="font-display text-xl break-words">{{ s.name }}</span>
+          <span class="block text-sm text-ink/60 mt-1"
+            >{{ s.members }} member{{ '' if s.members == 1 else 's' }} · Open
+            section</span
+          >
+        </a>
+        <button
+          type="button"
+          data-dots
+          data-id="{{ s.id }}"
+          data-name="{{ s.name }}"
+          data-count="{{ s.members }}"
+          onclick="openMenu(event, this)"
+          aria-label="Actions for {{ s.name }}"
+          class="absolute top-2 right-2 w-11 h-11 rounded-lg text-xl hover:bg-ink/10"
+        >
+          ⋮
+        </button>
+      </div>
       {% else %}
       <p class="sm:col-span-2 bg-white rounded-xl p-5 text-ink/60">
         No sections yet. Create the first one.
@@ -80,8 +97,107 @@ block body %}
     </form>
   </section>
 </main>
+
+<div
+  id="menu"
+  class="hidden fixed z-40 w-44 bg-white rounded-lg shadow-xl border border-ink/10 py-1 text-sm"
+>
+  <button
+    type="button"
+    id="miDel"
+    class="w-full text-left px-4 py-3 text-ruby hover:bg-ruby/10"
+  >
+    Delete section
+  </button>
+</div>
+
+<div
+  id="mSec"
+  class="hidden fixed inset-0 z-50 bg-ink/50 items-end sm:items-center justify-center sm:p-4"
+>
+  <div
+    class="bg-white rounded-t-2xl sm:rounded-xl p-5 sm:p-6 w-full max-w-sm max-h-[90dvh] overflow-y-auto space-y-4"
+  >
+    <h3 class="font-display text-xl font-semibold break-words">
+      Delete <span id="secTitle"></span>?
+    </h3>
+    <p class="text-sm text-ink/70" id="secWarn"></p>
+    <div class="flex justify-end gap-2">
+      <button type="button" onclick="closeSec()" class="btn">
+        Keep section
+      </button>
+      <button
+        type="button"
+        id="secGo"
+        onclick="doDelete()"
+        class="btn bg-ruby text-white"
+      >
+        Delete section
+      </button>
+    </div>
+  </div>
+</div>
 {% endblock %} {% block scripts %}
 <script>
+  let delId = null,
+    target = null;
+  const hideMenu = () => menu.classList.add("hidden");
+  function openMenu(e, b) {
+    e.stopPropagation();
+    target = b;
+    const r = b.getBoundingClientRect(),
+      w = 176,
+      h = 56;
+    menu.classList.remove("hidden");
+    const top = r.bottom + h + 8 > innerHeight ? r.top - h - 4 : r.bottom + 4;
+    menu.style.top = Math.max(8, top) + "px";
+    menu.style.left =
+      Math.min(Math.max(8, r.right - w), innerWidth - w - 8) + "px";
+  }
+  miDel.onclick = () => {
+    hideMenu();
+    askDelete(target);
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-dots]") && !e.target.closest("#menu"))
+      hideMenu();
+  });
+  window.addEventListener("scroll", hideMenu, true);
+  window.addEventListener("resize", hideMenu);
+  function askDelete(b) {
+    delId = b.dataset.id;
+    secTitle.textContent = b.dataset.name;
+    const n = +b.dataset.count;
+    secWarn.textContent =
+      "This permanently deletes the section" +
+      (n ? `, its ${n} member${n === 1 ? "" : "s"},` : "") +
+      " and all of its rules and attendance history. It can't be undone.";
+    mSec.classList.remove("hidden");
+    mSec.classList.add("flex");
+  }
+  function closeSec() {
+    mSec.classList.add("hidden");
+    mSec.classList.remove("flex");
+    delId = null;
+  }
+  mSec.addEventListener("click", (e) => {
+    if (e.target === mSec) closeSec();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeSec();
+      hideMenu();
+    }
+  });
+  async function doDelete() {
+    secGo.disabled = true;
+    const r = await api("/api/sections/" + delId, "DELETE");
+    secGo.disabled = false;
+    if (r) {
+      toast(r.name + " deleted.", true);
+      setTimeout(() => location.reload(), 600);
+    } else closeSec();
+  }
   addForm.onsubmit = async (e) => {
     e.preventDefault();
     const r = await api("/api/sections", "POST", { name: secName.value });

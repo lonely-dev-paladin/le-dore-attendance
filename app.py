@@ -166,6 +166,11 @@ def admin_logout():
 def admin_sections():
     session.pop("section_id", None)
     secs = db.table("sections").select("*").order("name").execute().data
+    counts = {}
+    for m in db.table("members").select("section_id").execute().data:
+        counts[m["section_id"]] = counts.get(m["section_id"], 0) + 1
+    for s in secs:
+        s["members"] = counts.get(s["id"], 0)
     return render_template("sections.html", sections=secs, today=today())
 
 
@@ -228,6 +233,15 @@ def api_add_section():
     if db.table("sections").select("id").ilike("name", name).execute().data:
         raise ApiError(f"A section named {name} already exists.", 409)
     return jsonify(db.table("sections").insert({"name": name}).execute().data[0]), 201
+
+@app.delete("/api/sections/<sid>")
+@admin_required
+def api_delete_section(sid):
+    sec = get_section(sid)  # 404 if it doesn't exist
+    db.table("sections").delete().eq("id", sec["id"]).execute()
+    if session.get("section_id") == sec["id"]:
+        session.pop("section_id", None)
+    return jsonify(ok=True, name=sec["name"])
 
 
 @app.post("/api/global-rule")
