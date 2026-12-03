@@ -1,0 +1,454 @@
+{% extends "base.html" %} {% block title %}Alchemy · Help{% endblock %} {% block
+body %}
+<header class="bg-ink text-white">
+  <div
+    class="max-w-3xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
+  >
+    <h1 class="font-display text-xl sm:text-2xl font-bold">Alchemy · Help</h1>
+    <nav class="flex gap-5 text-sm">
+      {% if section %}<a href="/admin/dashboard" class="py-2 hover:underline"
+        >Dashboard</a
+      >{% endif %}
+      <a href="/admin/sections" class="py-2 hover:underline">Sections</a>
+      <a href="/admin/logout" class="py-2 hover:underline">Log out</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto p-4 sm:p-8 space-y-5">
+  <div>
+    <h2 class="font-display text-3xl font-bold">How Alchemy works</h2>
+    <p class="mt-2 text-ink/70">
+      A guide to every function in the admin area. Tap a topic to jump to it.
+    </p>
+    <nav class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Topics">
+      {% for id, label in
+      [('overview','Overview'),('sections','Sections'),('global','Global
+      attendance'),('members','Members'),('rules','Daily
+      attendance'),('checkin','Check-in'),('settlement','End of
+      day'),('summary','Summary'),('tips','Good to
+      know'),('trouble','Troubleshooting')] %}
+      <a
+        href="#{{ id }}"
+        class="rounded-full bg-white px-3 py-2 shadow-sm hover:ring-2 hover:ring-gold"
+        >{{ label }}</a
+      >
+      {% endfor %}
+    </nav>
+  </div>
+
+  <section
+    id="overview"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Overview</h3>
+    <p class="mt-2">
+      Alchemy tracks attendance for groups called
+      <strong>sections</strong> (like classrooms) and pays or charges
+      <strong>diamonds</strong> based on who showed up. The flow is:
+    </p>
+    <ol class="mt-3 list-decimal pl-5 space-y-1">
+      <li>Log in as admin. You land on the <strong>section picker</strong>.</li>
+      <li>
+        Choose a section, or create a new one. Optionally set a
+        <strong>global attendance</strong> first.
+      </li>
+      <li>
+        Inside a section, add members and set the attendance settings for each
+        day: reward, deduction and cutoff time.
+      </li>
+      <li>
+        Members open the <strong>attendance page</strong>, pick their section
+        and name, and check in before the cutoff.
+      </li>
+      <li>
+        After the cutoff, Alchemy settles the day automatically: present members
+        are rewarded, absent members are charged.
+      </li>
+      <li>
+        Open <strong>Summary</strong> to see who was present or absent and every
+        balance change.
+      </li>
+    </ol>
+  </section>
+
+  <section
+    id="sections"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Sections</h3>
+    <p class="mt-2">
+      Each section has its own members, its own daily attendance settings and
+      its own check-ins. Nothing is shared between sections, except the global
+      attendance (below).
+    </p>
+    <h4 class="mt-4 font-semibold">Create a section</h4>
+    <p>
+      On the section picker, type a name under the cards and tap
+      <strong>Create section</strong>. Names can be up to 60 characters, and two
+      sections can't share a name (capital letters don't matter).
+    </p>
+    <h4 class="mt-4 font-semibold">Open a section</h4>
+    <p>
+      Tap its card. Every page after that (dashboard, summary) belongs to that
+      section, and the section name appears in the header and the browser tab,
+      like <em>Alchemy · Dashboard (Section)</em>. Use
+      <strong>Change section</strong> in the header to go back to the picker.
+    </p>
+    <h4 class="mt-4 font-semibold">Delete a section</h4>
+    <p>
+      Tap the <strong>⋮</strong> at the top right of a card, choose
+      <strong>Delete section</strong>, and confirm.
+    </p>
+    <p
+      class="mt-3 rounded-lg border-l-4 border-ruby bg-ruby/10 px-3 py-2 text-sm"
+    >
+      This permanently removes the section, all of its members, all of its daily
+      attendance settings and all attendance history. It can't be undone.
+    </p>
+  </section>
+
+  <section
+    id="global"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Global attendance</h3>
+    <p class="mt-2">
+      Found on the section picker. It sets the same settings for one date in
+      <strong>every current section</strong> at once, so you don't have to enter
+      it section by section.
+    </p>
+    <ol class="mt-3 list-decimal pl-5 space-y-1">
+      <li>
+        Pick the <strong>date</strong>, then enter the reward, the deduction and
+        the cutoff time.
+      </li>
+      <li>Tap <strong>Apply to all sections</strong> and confirm.</li>
+      <li>
+        A message tells you how many sections were updated and how many were
+        skipped.
+      </li>
+    </ol>
+    <ul class="mt-3 list-disc pl-5 space-y-1">
+      <li>
+        It <strong>replaces</strong> any settings already saved for that date in
+        those sections.
+      </li>
+      <li>
+        Sections where that date is already <strong>settled</strong> are
+        skipped, because paid-out days are locked.
+      </li>
+      <li>
+        It only reaches sections that exist right now. A section created later
+        doesn't get it.
+      </li>
+      <li>
+        You can still edit or delete that day's settings inside any one section
+        afterward.
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="members"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Members</h3>
+    <p class="mt-2">
+      The member list on the dashboard shows each person's
+      <strong>name</strong>, <strong>diamond balance</strong>,
+      <strong>streak</strong> (consecutive settled days present) and
+      <strong>total absents</strong>. On a phone each member is a card, with the
+      numbers underneath the name.
+    </p>
+    <p
+      class="mt-3 rounded-lg border-l-4 border-ruby bg-ruby/10 px-3 py-2 text-sm"
+    >
+      A member with <strong>0 diamonds</strong> is highlighted in red, so you
+      can spot them quickly.
+    </p>
+    <h4 class="mt-4 font-semibold">Add a member</h4>
+    <p>
+      Tap <strong>Add member</strong>, type the name (up to 60 characters) and
+      confirm. The same name can't be added twice in one section, but it can
+      exist in different sections. New members start with 0 diamonds, a 0 streak
+      and 0 absents.
+    </p>
+    <h4 class="mt-4 font-semibold">The ⋮ menu</h4>
+    <p>Tap <strong>⋮</strong> beside a name for two actions:</p>
+    <ul class="mt-2 list-disc pl-5 space-y-1">
+      <li>
+        <strong>Add currency</strong>: enter any whole number above 0 and it's
+        added to that member's balance straight away. It's a manual bonus and
+        doesn't count as attendance.
+      </li>
+      <li>
+        <strong>Remove</strong>: deletes the member and their attendance history
+        after you confirm. It can't be undone.
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="rules"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Daily attendance</h3>
+    <p class="mt-2">
+      The <strong>Daily attendance</strong> form on the dashboard controls one
+      date at a time, for the section you're in:
+    </p>
+    <ul class="mt-2 list-disc pl-5 space-y-1">
+      <li>
+        <strong>Reward</strong>: diamonds added to members who checked in.
+      </li>
+      <li>
+        <strong>Deduction</strong>: diamonds taken from members who didn't.
+      </li>
+      <li>
+        <strong>Cutoff time</strong>: when check-in closes and the day is
+        settled.
+      </li>
+    </ul>
+    <h4 class="mt-4 font-semibold">Save, change and delete</h4>
+    <ol class="mt-2 list-decimal pl-5 space-y-1">
+      <li>
+        Pick a <strong>date</strong>. The form fills with that day's saved
+        settings. The line under the fields says <em>Saved attendance</em>,
+        <em>No saved attendance. Showing defaults</em> or
+        <em>Settled and locked</em>.
+      </li>
+      <li>
+        Change the values and tap <strong>Save attendance</strong>. Saving again
+        for the same date overwrites the old settings.
+      </li>
+      <li>
+        Tap <strong>Delete attendance</strong> to remove the saved settings for
+        that date. Check-ins already logged stay. A date with no saved settings
+        is never settled.
+      </li>
+    </ol>
+    <p
+      class="mt-3 rounded-lg border-l-4 border-gold bg-gold/10 px-3 py-2 text-sm"
+    >
+      The defaults (10 reward, 5 deduction, 23:59) are only shown, not saved,
+      until you tap <strong>Save attendance</strong>.
+    </p>
+    <p
+      class="mt-3 rounded-lg border-l-4 border-ruby bg-ruby/10 px-3 py-2 text-sm"
+    >
+      Once a date is settled it's locked: you can't edit or delete its settings.
+    </p>
+  </section>
+
+  <section
+    id="checkin"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Member check-in</h3>
+    <p class="mt-2">
+      Members don't log in. Share the link to your site followed by
+      <strong>/attendance</strong>, and they:
+    </p>
+    <ol class="mt-2 list-decimal pl-5 space-y-1">
+      <li>Choose their <strong>section</strong>.</li>
+      <li>
+        Pick their <strong>name</strong> from the list and tap
+        <strong>Check in</strong>.
+      </li>
+      <li>
+        See themselves appear under <strong>Present today</strong>. The list
+        refreshes every 30 seconds.
+      </li>
+    </ol>
+    <ul class="mt-3 list-disc pl-5 space-y-1">
+      <li>
+        Check-in is for <strong>today only</strong>, and only until the cutoff
+        time, which is shown on the page.
+      </li>
+      <li>Each member can check in <strong>once per day</strong>.</li>
+      <li>
+        You can share a direct link to one section by sending
+        <strong>/attendance/</strong> followed by the section's id, which you'll
+        see in the address bar after members pick their section.
+      </li>
+      <li>
+        Checking in doesn't change the balance yet. Diamonds are paid at the
+        cutoff.
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="settlement"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">End-of-day processing</h3>
+    <p class="mt-2">
+      Alchemy checks every minute. When a date's cutoff has passed, it settles
+      that date once for each section:
+    </p>
+    <div class="mt-3 grid sm:grid-cols-2 gap-3 text-sm">
+      <div class="rounded-lg bg-mist p-3">
+        <strong>Present</strong> (checked in)
+        <ul class="mt-1 list-disc pl-5">
+          <li>Reward added to balance</li>
+          <li>Streak goes up by 1</li>
+        </ul>
+      </div>
+      <div class="rounded-lg bg-mist p-3">
+        <strong>Absent</strong> (didn't check in)
+        <ul class="mt-1 list-disc pl-5">
+          <li>Deduction taken from balance</li>
+          <li>Streak resets to 0</li>
+          <li>Total absents goes up by 1</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-3">
+      <strong>Example:</strong> reward 10, deduction 5. Ana has 20 diamonds and
+      a streak of 3, and checks in: she ends on 30 with a streak of 4. Ben has 3
+      diamonds and doesn't check in: only 3 can be taken, so he ends on 0
+      diamonds, a streak of 0 and one more absent.
+    </p>
+    <ul class="mt-3 list-disc pl-5 space-y-1">
+      <li>A balance <strong>never goes below 0</strong>.</li>
+      <li>
+        Everyone in the section at settlement time is counted, including members
+        added that day.
+      </li>
+      <li>
+        A date is settled <strong>only once</strong>, so nobody is paid or
+        charged twice.
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="summary"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Daily summary</h3>
+    <p class="mt-2">
+      Open <strong>Summary</strong> from the dashboard header and pick a date.
+      You'll see that day's settings and whether it's <em>Settled</em> or
+      <em>Not settled yet</em>, then two tables:
+    </p>
+    <ul class="mt-2 list-disc pl-5 space-y-1">
+      <li>
+        <strong>Present</strong>: who checked in, the diamonds they gained and
+        their new balance.
+      </li>
+      <li>
+        <strong>Absent</strong>: who didn't, the diamonds deducted and their new
+        balance.
+      </li>
+    </ul>
+    <p class="mt-3">
+      Before the cutoff, present members show <em>pending</em> and the Absent
+      table stays empty. Absences are only recorded when the day is settled. A
+      date with no saved attendance settings shows a message instead.
+    </p>
+  </section>
+
+  <section
+    id="tips"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Good to know</h3>
+    <ul class="mt-2 list-disc pl-5 space-y-2">
+      <li>
+        <strong>No saved attendance settings, no settlement.</strong> A date
+        with no saved attendance settings is never processed. Nobody is rewarded
+        or charged.
+      </li>
+      <li>
+        <strong>Don't save attendance for a past date</strong> unless you want
+        it settled. If the cutoff has already passed, it's settled within a
+        minute, and anyone without a check-in that day is charged as absent.
+      </li>
+      <li>
+        <strong>Today's settings can come back.</strong> If you delete today's
+        settings, it's recreated with the defaults the next time someone opens
+        that section's attendance page. Delete or edit it again if you need to.
+      </li>
+      <li>
+        <strong>Settlement needs the site running.</strong> If it was asleep or
+        offline at the cutoff, the day is settled as soon as it's back, so the
+        update can arrive a little late.
+      </li>
+      <li>
+        <strong>Everything is separate by section.</strong> Attendance settings,
+        cutoffs, members and balances never mix between sections.
+      </li>
+      <li>
+        <strong>Log out</strong> when you're finished, especially on a shared
+        device. To change the admin password, update it in the hosting settings.
+      </li>
+    </ul>
+  </section>
+
+  <section
+    id="trouble"
+    class="scroll-mt-4 bg-white rounded-xl shadow-sm p-4 sm:p-6"
+  >
+    <h3 class="font-display text-2xl font-semibold">Troubleshooting</h3>
+    <dl class="mt-2 space-y-3">
+      <div>
+        <dt class="font-semibold">"Check-in for today is closed."</dt>
+        <dd class="text-ink/80">
+          The cutoff has passed, or the day is already settled. Cutoffs can't be
+          extended once a day is settled.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">"…is already checked in today."</dt>
+        <dd class="text-ink/80">
+          That member already checked in. Each person can check in once per day.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">"Member not found."</dt>
+        <dd class="text-ink/80">
+          The member was removed, or the page is out of date. Refresh the page.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">"Section not found."</dt>
+        <dd class="text-ink/80">
+          The section was deleted. Go back to the section picker.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">"This date is already settled…"</dt>
+        <dd class="text-ink/80">Settled days are locked. Pick another date.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">A day wasn't settled.</dt>
+        <dd class="text-ink/80">
+          Check that the date has saved attendance settings, the cutoff has
+          passed, and the site was running. Then check Summary again after a
+          minute.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">
+          A member's name isn't in the check-in list.
+        </dt>
+        <dd class="text-ink/80">
+          They may be in a different section. Ask them to choose the section you
+          added them to.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">Logged out suddenly.</dt>
+        <dd class="text-ink/80">Your session ended. Log in again.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <p class="text-center text-sm text-ink/50 pb-4">
+    <a href="#overview" class="underline">Back to top</a>
+  </p>
+</main>
+{% endblock %}

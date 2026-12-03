@@ -209,6 +209,11 @@ def admin_summary():
                     key=lambda l: l["members"]["name"].lower())
     return render_template("summary.html", d=d, s=s, present=present, absent=absent)
 
+@app.get("/admin/help")
+@admin_required
+def admin_help():
+    return render_template("help.html", section=page_section())
+
 
 @app.get("/attendance")
 @app.get("/attendance/<sid>")
@@ -345,7 +350,7 @@ def api_delete_settings(d):
     d, sid = parse_date(d), current_sid()
     s = get_settings(sid, d, create=False)
     if not s:
-        raise ApiError("No saved rule for this date.", 404)
+        raise ApiError("No saved attendance for this date.", 404)
     if s["is_settled"]:
         raise ApiError("This date is already settled and can't be deleted.", 409)
     db.table("daily_settings").delete().eq("section_id", sid).eq("date", d).execute()
