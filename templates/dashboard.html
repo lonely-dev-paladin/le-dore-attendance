@@ -4,10 +4,13 @@ block body %}
   <div
     class="max-w-5xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between"
   >
-    <h1 class="font-display text-2xl font-bold">Le Dore</h1>
+    <h1 class="font-display text-2xl font-bold">
+      Alchemy · {{ section.name }}
+    </h1>
     <nav class="flex gap-4 text-sm">
-      <a href="/admin/summary" class="hover:underline">Summary</a
-      ><a href="/admin/logout" class="hover:underline">Log out</a>
+      <a href="/admin/summary" class="hover:underline">Summary</a>
+      <a href="/admin/sections" class="hover:underline">Change section</a>
+      <a href="/admin/logout" class="hover:underline">Log out</a>
     </nav>
   </div>
 </header>
