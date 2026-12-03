@@ -2,22 +2,22 @@
 block body %}
 <header class="bg-ink text-white">
   <div
-    class="max-w-5xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between"
+    class="max-w-5xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4"
   >
-    <h1 class="font-display text-2xl font-bold">Le Dore</h1>
-    <a href="/admin/logout" class="text-sm hover:underline">Log out</a>
+    <h1 class="font-display text-xl sm:text-2xl font-bold">Le Dore</h1>
+    <a href="/admin/logout" class="py-2 text-sm hover:underline">Log out</a>
   </div>
 </header>
 <main class="max-w-5xl mx-auto p-4 sm:p-8 grid lg:grid-cols-3 gap-6">
-  <section class="lg:col-span-2">
+  <section class="lg:col-span-2 min-w-0">
     <h2 class="font-display text-2xl font-semibold">Choose a section</h2>
     <div class="mt-3 grid sm:grid-cols-2 gap-3">
       {% for s in sections %}
       <a
         href="/admin/section/{{ s.id }}"
-        class="block bg-white rounded-xl shadow-sm p-5 hover:ring-2 hover:ring-gold transition"
+        class="block bg-white rounded-xl shadow-sm p-5 hover:ring-2 hover:ring-gold transition min-w-0"
       >
-        <span class="font-display text-xl">{{ s.name }}</span>
+        <span class="font-display text-xl break-words">{{ s.name }}</span>
         <span class="block text-sm text-ink/60 mt-1">Open section</span>
       </a>
       {% else %}
@@ -26,67 +26,55 @@ block body %}
       </p>
       {% endfor %}
     </div>
-    <form id="addForm" class="mt-4 flex gap-2">
+    <form id="addForm" class="mt-4 flex flex-col sm:flex-row gap-2">
       <input
         id="secName"
         maxlength="60"
         placeholder="New section name"
-        class="flex-1 rounded-lg border border-ink/20 px-3 py-2 bg-white"
+        class="inp !mt-0 sm:flex-1"
       />
-      <button
-        class="rounded-lg bg-gold text-white px-4 font-semibold hover:brightness-95"
-      >
+      <button class="btn bg-gold text-white hover:brightness-95">
         Create section
       </button>
     </form>
   </section>
 
-  <section>
+  <section class="min-w-0">
     <h2 class="font-display text-2xl font-semibold">Global rule</h2>
     <p class="text-sm text-ink/60 mt-1">
       Applies to every current section for one date. Settled dates are skipped.
     </p>
     <form
       id="gf"
-      class="mt-3 bg-white rounded-xl shadow-sm p-5 space-y-3 text-sm"
+      class="mt-3 bg-white rounded-xl shadow-sm p-4 sm:p-5 space-y-3 text-sm"
     >
       <label class="block font-medium"
-        >Date
-        <input
-          type="date"
-          id="gd"
-          value="{{ today }}"
-          class="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"
+        >Date <input type="date" id="gd" value="{{ today }}" class="inp"
       /></label>
       <label class="block font-medium"
         >Reward (diamonds)
         <input
           type="number"
+          inputmode="numeric"
           min="0"
           id="gr"
           value="10"
-          class="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"
+          class="inp"
       /></label>
       <label class="block font-medium"
         >Deduction (diamonds)
         <input
           type="number"
+          inputmode="numeric"
           min="0"
           id="gx"
           value="5"
-          class="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"
+          class="inp"
       /></label>
       <label class="block font-medium"
-        >Cutoff time
-        <input
-          type="time"
-          id="gc"
-          value="23:59"
-          class="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"
+        >Cutoff time <input type="time" id="gc" value="23:59" class="inp"
       /></label>
-      <button
-        class="w-full rounded-lg bg-ink text-white py-2.5 font-semibold hover:bg-ink/90"
-      >
+      <button class="btn w-full bg-ink text-white hover:bg-ink/90">
         Apply to all sections
       </button>
     </form>

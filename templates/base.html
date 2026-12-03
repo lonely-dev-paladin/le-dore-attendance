@@ -1,41 +1,139 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Le Dore Attendance{% endblock %}</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = { theme: { extend: {
-  colors: { ink:'#12332F', gold:'#B88A2B', mist:'#EEF1EF', ruby:'#B3261E' },
-  fontFamily: { display:['Fraunces','serif'], sans:['Figtree','sans-serif'] } } } }
-</script>
-<style>
- @media (prefers-reduced-motion: reduce){*{transition:none!important}}
- :focus-visible{outline:2px solid #B88A2B;outline-offset:2px}
-</style>
-</head>
-<body class="bg-mist text-ink font-sans min-h-screen">
-{% block body %}{% endblock %}
-<div id="toasts" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-[60] space-y-2" aria-live="polite"></div>
-<script>
-function toast(msg, ok=false){
-  const t=document.createElement('div');
-  t.className='rounded-lg px-4 py-3 text-sm font-medium shadow-lg text-white '+(ok?'bg-ink':'bg-ruby');
-  t.textContent=msg; document.getElementById('toasts').appendChild(t);
-  setTimeout(()=>t.remove(),4000);
-}
-async function api(url, method='GET', body){
-  try{
-    const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
-    const data=await r.json().catch(()=>({}));
-    if(r.status===401){location.href='/admin/login';return null;}
-    if(!r.ok){toast(data.error||'Something went wrong.');return null;}
-    return data;
-  }catch(e){toast('Network error. Check your connection and try again.');return null;}
-}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-</script>
-{% block scripts %}{% endblock %}
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Le Dore Attendance{% endblock %}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#12332F",
+              gold: "#B88A2B",
+              mist: "#EEF1EF",
+              ruby: "#B3261E",
+            },
+            fontFamily: {
+              display: ["Fraunces", "serif"],
+              sans: ["Figtree", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      button,
+      a,
+      select,
+      input {
+        touch-action: manipulation;
+      }
+      /* 16px inputs stop iOS Safari from zooming the page on focus; 44px height is a comfortable tap target */
+      .inp {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin-top: 0.25rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 16px;
+        background: #fff;
+        border: 1px solid rgb(18 51 47/0.25);
+        border-radius: 0.5rem;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .inp[type="date"],
+      .inp[type="time"] {
+        line-height: 1.5;
+      }
+      .inp:disabled {
+        background: #eef1ef;
+        color: rgb(18 51 47/0.5);
+      }
+      .btn {
+        min-height: 2.75rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      :focus-visible {
+        outline: 2px solid #b88a2b;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-mist text-ink font-sans min-h-screen">
+    {% block body %}{% endblock %}
+    <div
+      id="toasts"
+      class="fixed top-3 inset-x-3 sm:inset-x-auto sm:right-4 sm:w-80 z-[60] space-y-2 pointer-events-none"
+      aria-live="polite"
+    ></div>
+    <script>
+      function toast(msg, ok = false) {
+        const t = document.createElement("div");
+        t.className =
+          "rounded-lg px-4 py-3 text-sm font-medium shadow-lg text-white break-words pointer-events-auto " +
+          (ok ? "bg-ink" : "bg-ruby");
+        t.textContent = msg;
+        document.getElementById("toasts").appendChild(t);
+        setTimeout(() => t.remove(), 4000);
+      }
+      async function api(url, method = "GET", body) {
+        try {
+          const r = await fetch(url, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body: body ? JSON.stringify(body) : undefined,
+          });
+          const data = await r.json().catch(() => ({}));
+          if (r.status === 401) {
+            location.href = "/admin/login";
+            return null;
+          }
+          if (!r.ok) {
+            toast(data.error || "Something went wrong.");
+            return null;
+          }
+          return data;
+        } catch (e) {
+          toast("Network error. Check your connection and try again.");
+          return null;
+        }
+      }
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+    </script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

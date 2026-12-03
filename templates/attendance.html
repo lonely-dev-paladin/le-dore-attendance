@@ -2,13 +2,17 @@
 block body %}
 <main class="max-w-xl mx-auto p-4 sm:p-8">
   {% if not section %}
-  <a href="/" class="text-sm text-ink/60 hover:underline">Home</a>
-  <h1 class="font-display text-4xl font-bold mt-2">Choose your section</h1>
+  <a href="/" class="inline-block py-2 text-sm text-ink/60 hover:underline"
+    >Home</a
+  >
+  <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">
+    Choose your section
+  </h1>
   <div class="mt-6 grid gap-3">
     {% for s in sections %}
     <a
       href="/attendance/{{ s.id }}"
-      class="block bg-white rounded-xl shadow-sm p-5 font-display text-xl hover:ring-2 hover:ring-gold"
+      class="block bg-white rounded-xl shadow-sm p-5 font-display text-xl break-words hover:ring-2 hover:ring-gold"
       >{{ s.name }}</a
     >
     {% else %}
@@ -18,23 +22,21 @@ block body %}
     {% endfor %}
   </div>
   {% else %}
-  <a href="/attendance" class="text-sm text-ink/60 hover:underline"
+  <a
+    href="/attendance"
+    class="inline-block py-2 text-sm text-ink/60 hover:underline"
     >Change section</a
   >
-  <h1 class="font-display text-4xl font-bold mt-2">{{ section.name }}</h1>
+  <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1 break-words">
+    {{ section.name }}
+  </h1>
   <p class="text-ink/70 mt-1">Attendance · {{ today }}</p>
 
-  <section class="bg-white rounded-xl p-5 mt-6 shadow-sm">
+  <section class="bg-white rounded-xl p-4 sm:p-5 mt-6 shadow-sm">
     <label class="block text-sm font-medium" for="who">Your name</label>
-    <div class="mt-2 flex gap-2">
-      <select
-        id="who"
-        class="flex-1 rounded-lg border border-ink/20 px-3 py-2"
-      ></select>
-      <button
-        id="go"
-        class="rounded-lg bg-gold text-white px-5 font-semibold hover:brightness-95"
-      >
+    <div class="mt-2 flex flex-col sm:flex-row gap-2">
+      <select id="who" class="inp !mt-0 sm:flex-1"></select>
+      <button id="go" class="btn bg-gold text-white hover:brightness-95">
         Check in
       </button>
     </div>
@@ -62,11 +64,13 @@ block body %}
       api("/api/attendance?section_id=" + SID),
     ]);
     if (ms) {
+      const keep = who.value;
       who.innerHTML =
         '<option value="">Select your name</option>' +
         ms
           .map((m) => `<option value="${m.id}">${esc(m.name)}</option>`)
           .join("");
+      who.value = keep;
     }
     if (at) {
       const l = at.logs;
@@ -75,7 +79,7 @@ block body %}
         ? l
             .map(
               (x) =>
-                `<li class="px-4 py-3 flex justify-between"><span>${esc(x.members.name)}</span><span class="text-ink/50 text-sm">${new Date(x.checked_in_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span></li>`,
+                `<li class="px-4 py-3 flex justify-between gap-3"><span class="min-w-0 break-words">${esc(x.members.name)}</span><span class="text-ink/50 text-sm shrink-0">${new Date(x.checked_in_at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span></li>`,
             )
             .join("")
         : '<li class="px-4 py-6 text-ink/60 text-center">No one has checked in yet.</li>';
