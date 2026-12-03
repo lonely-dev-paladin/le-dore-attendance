@@ -1,5 +1,5 @@
-{% extends "base.html" %} {% block title %}Attendance · Le Dore{% endblock %} {%
-block body %}
+{% extends "base.html" %} {% block title %}Alchemy · Attendance{% if section %}
+({{ section.name }}){% endif %}{% endblock %} {% block body %}
 <main class="max-w-xl mx-auto p-4 sm:p-8">
   {% if not section %}
   <a href="/" class="inline-block py-2 text-sm text-ink/60 hover:underline"
@@ -28,9 +28,9 @@ block body %}
     >Change section</a
   >
   <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1 break-words">
-    {{ section.name }}
+    Alchemy · Attendance ({{ section.name }})
   </h1>
-  <p class="text-ink/70 mt-1">Attendance · {{ today }}</p>
+  <p class="text-ink/70 mt-1">{{ today }}</p>
 
   <section class="bg-white rounded-xl p-4 sm:p-5 mt-6 shadow-sm">
     <label class="block text-sm font-medium" for="who">Your name</label>
