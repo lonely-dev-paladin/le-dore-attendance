@@ -207,7 +207,7 @@ def admin_summary():
                      key=lambda l: l["members"]["name"].lower())
     absent = sorted([l for l in logs if l["status"] == "absent"],
                     key=lambda l: l["members"]["name"].lower())
-    return render_template("summary.html", d=d, s=s, present=present, absent=absent)
+    return render_template("summary.html", d=d, s=s, present=present, absent=absent, section=sec)
 
 @app.get("/admin/help")
 @admin_required
